@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бизнес-план / Запуск проекта</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0b0c10;
+  --ink2:#1c1f2e;
+  --paper:#f5f3ee;
+  --paper2:#edeae3;
+  --blue:#1a56ff;
+  --blue-pale:#dce5ff;
+  --cyan:#00c8b4;
+  --cyan-pale:#d0f5f0;
+  --muted:#888a95;
+  --line:rgba(11,12,16,0.12);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  overflow-x:hidden;
+  cursor:default;
+}
+
+/* ── PROGRESS BAR ── */
+#progress{
+  position:fixed;top:0;left:0;height:2px;
+  background:var(--blue);width:0%;z-index:999;
+  transition:width .2s;
+}
+
+/* ── SLIDE NAV ── */
+.sidenav{
+  position:fixed;right:28px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:8px;z-index:100;
+}
+.sn-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:rgba(11,12,16,.2);border:none;cursor:pointer;
+  transition:all .25s;
+}
+.sn-dot.on{background:var(--blue);transform:scale(1.6)}
+
+/* ── SLIDE BASE ── */
+.slide{
+  min-height:100vh;padding:80px 100px;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--line);
+}
+@media(max-width:900px){.slide{padding:60px 32px}}
+
+/* ── TYPE SCALE ── */
+.kicker{
+  font-family:'Syne',sans-serif;
+  font-size:11px;font-weight:600;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted);
+  margin-bottom:20px;
+}
+h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(52px,8vw,110px);
+  font-weight:800;line-height:.95;
+  letter-spacing:-.03em;
+  color:var(--ink);
+}
+h2{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(36px,5vw,68px);
+  font-weight:800;line-height:.98;
+  letter-spacing:-.025em;color:var(--ink);
+}
+h3{
+  font-family:'Syne',sans-serif;
+  font-size:18px;font-weight:700;
+  letter-spacing:-.01em;color:var(--ink);
+  margin-bottom:8px;
+}
+.body-lg{font-size:18px;line-height:1.6;color:#3a3d4a;font-weight:300;max-width:600px}
+.body-sm{font-size:14px;line-height:1.6;color:var(--muted);font-weight:400}
+
+/* ── ACCENT TEXT ── */
+.accent-blue{color:var(--blue)}
+.accent-cyan{color:var(--cyan)}
+.strike-wrap{position:relative;display:inline-block}
+.strike-wrap::after{
+  content:'';position:absolute;left:0;top:50%;
+  width:100%;height:3px;background:var(--blue);
+  transform:translateY(-50%) rotate(-2deg);
+}
+
+/* ── BIG NUMBER ── */
+.bignum{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(80px,12vw,160px);
+  font-weight:800;line-height:1;
+  letter-spacing:-.04em;
+  color:var(--ink);
+  opacity:.07;
+  position:absolute;right:80px;top:50%;transform:translateY(-50%);
+  user-select:none;pointer-events:none;
+}
+
+/* ── TAG ── */
+.tag{
+  display:inline-flex;align-items:center;
+  padding:5px 14px;border-radius:2px;
+  font-size:12px;font-weight:500;letter-spacing:.06em;
+  text-transform:uppercase;
+  border:1px solid var(--ink);color:var(--ink);
+  background:transparent;
+  transition:all .2s;
+}
+.tag.filled{background:var(--ink);color:var(--paper)}
+.tag.blue{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tag.cyan{background:var(--cyan);color:var(--ink);border-color:var(--cyan)}
+
+/* ── DIVIDER ── */
+.rule{height:1px;background:var(--line);margin:28px 0}
+.rule-blue{height:2px;background:var(--blue);width:48px;margin-bottom:24px}
+
+/* ── CARD ── */
+.card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:28px 32px;
+  transition:transform .25s,box-shadow .25s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.06)}
+
+/* ── TWO COL ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+@media(max-width:800px){.two-col,.three-col{grid-template-columns:1fr}}
+
+/* ── TABLE ── */
+.t-wrap{overflow-x:auto;margin-top:24px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead tr{border-bottom:2px solid var(--ink)}
+thead th{
+  padding:10px 16px;text-align:left;
+  font-family:'Syne',sans-serif;font-size:11px;
+  font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);
+}
+tbody tr{border-bottom:1px solid var(--line);transition:background .15s}
+tbody tr:hover{background:rgba(26,86,255,.03)}
+tbody td{padding:14px 16px;color:#3a3d4a;vertical-align:top;line-height:1.5}
+tbody td:first-child{color:var(--ink);font-weight:500}
+
+/* ── WEEK CHIP ── */
+.wchip{
+  display:inline-block;padding:2px 10px;border-radius:2px;
+  font-size:11px;font-weight:600;letter-spacing:.04em;
+  background:var(--blue-pale);color:var(--blue);
+  text-transform:uppercase;
+}
+
+/* ── SLIDE 1: HERO ── */
+#s1{background:var(--ink);color:var(--paper);border-bottom:none}
+#s1 h1{color:var(--paper)}
+#s1 .kicker{color:rgba(245,243,238,.4)}
+#s1 .body-lg{color:rgba(245,243,238,.65);max-width:500px}
+#s1 .tag{border-color:rgba(245,243,238,.25);color:rgba(245,243,238,.7)}
+#s1 .tag.blue{background:var(--blue);color:#fff;border-color:var(--blue)}
+.hero-grid{display:grid;grid-template-columns:1fr 380px;gap:48px;align-items:end;margin-top:auto}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.hero-aside{
+  border:1px solid rgba(245,243,238,.1);
+  border-radius:4px;padding:28px;
+  background:rgba(245,243,238,.04);
+}
+.hero-aside .num{
+  font-family:'Syne',sans-serif;font-size:48px;
+  font-weight:800;color:var(--blue);line-height:1;
+}
+.hero-aside .nl{font-size:13px;color:rgba(245,243,238,.45);margin-top:4px}
+.hero-stat-row{display:flex;flex-direction:column;gap:20px}
+.hs-item{padding-bottom:20px;border-bottom:1px solid rgba(245,243,238,.08)}
+.hs-item:last-child{border-bottom:none;padding-bottom:0}
+.scroll-hint-dark{
+  position:absolute;bottom:36px;left:100px;
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(245,243,238,.3);display:flex;gap:10px;align-items:center;
+}
+@media(max-width:900px){.scroll-hint-dark{left:32px}}
+.sh-line{width:32px;height:1px;background:rgba(245,243,238,.2)}
+
+/* ── SLIDE 2: ЗАЧЕМ ── */
+#s2 .big-quote{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(22px,3.5vw,38px);
+  font-weight:700;line-height:1.25;
+  letter-spacing:-.02em;
+  max-width:800px;margin:32px 0;
+  border-left:3px solid var(--blue);
+  padding-left:28px;
+  color:var(--ink2);
+}
+.contrast-box{
+  background:var(--ink);color:var(--paper);
+  border-radius:4px;padding:28px 32px;
+}
+.contrast-box h3{color:var(--paper)}
+.contrast-box .body-sm{color:rgba(245,243,238,.5)}
+.contrast-box p{color:rgba(245,243,238,.75);font-size:15px;line-height:1.6;margin-top:8px}
+
+/* ── SLIDE 3: СТРУКТУРА ── */
+#s3{background:var(--paper2)}
+.block-row{display:flex;gap:0;margin-top:40px;overflow-x:auto}
+.bk{
+  flex:1;min-width:160px;
+  border:1px solid var(--line);border-right:none;
+  padding:28px 22px;
+  background:#fff;
+  position:relative;transition:background .2s;
+}
+.bk:last-child{border-right:1px solid var(--line)}
+.bk:hover{background:var(--blue-pale)}
+.bk-num{
+  font-family:'Syne',sans-serif;font-size:11px;
+  font-weight:700;letter-spacing:.1em;
+  color:var(--muted);margin-bottom:16px;
+}
+.bk-icon{
+  width:36px;height:36px;border-radius:2px;
+  background:var(--ink);display:flex;align-items:center;
+  justify-content:center;margin-bottom:16px;
+}
+.bk-icon svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.8}
+.bk h3{font-size:15px;margin-bottom:6px}
+.bk p{font-size:13px;color:var(--muted);line-height:1.5}
+
+/* ── SLIDE 4: РЕЗЮМЕ ── */
+#s4 .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px}
+.fg-cell{background:var(--paper);padding:24px 28px}
+.fg-cell:hover{background:#fff}
+.fg-label{
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin-bottom:8px;
+}
+.fg-val{font-size:15px;color:var(--ink2);line-height:1.5;font-weight:400}
+.fg-ex{
+  display:inline;font-size:12px;
+  color:var(--blue);font-style:italic;font-weight:300;
+}
+@media(max-width:800px){#s4 .field-grid{grid-template-columns:1fr}}
+
+/* ── SLIDE 5: ПЛАН-ГРАФИК ── */
+.decomp{
+  display:grid;grid-template-columns:1fr auto 1fr;
+  gap:16px;align-items:center;
+  margin:28px 0;
+}
+@media(max-width:700px){.decomp{grid-template-columns:1fr}}
+.d-bad{
+  padding:20px 24px;border-radius:4px;
+  border:1px solid rgba(220,50,50,.2);
+  background:rgba(220,50,50,.04);
+  font-size:14px;color:#9c2a2a;
+  font-style:italic;
+}
+.d-good{
+  padding:20px 24px;border-radius:4px;
+  border:1px solid rgba(0,200,180,.3);
+  background:rgba(0,200,180,.06);
+  font-size:14px;color:#0a6b62;line-height:1.6;
+}
+.d-arrow{
+  font-family:'Syne',sans-serif;font-size:22px;
+  font-weight:800;color:var(--blue);text-align:center;
+}
+
+/* ── SLIDE 6: ПРОЕКТЫ ── */
+#s6{background:var(--ink);color:var(--paper)}
+#s6 h2{color:var(--paper)}
+#s6 .kicker{color:rgba(245,243,238,.35)}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;background:rgba(245,243,238,.08);margin-top:36px;border:1px solid rgba(245,243,238,.08)}
+.pj{
+  padding:28px 24px;background:var(--ink2);
+  transition:background .2s;cursor:default;
+}
+.pj:hover{background:#1e2235}
+.pj-type{
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  font-weight:600;margin-bottom:16px;
+}
+.pj-type.t-blue{color:var(--blue)}
+.pj-type.t-cyan{color:var(--cyan)}
+.pj-type.t-amber{color:#f0a830}
+.pj-type.t-pink{color:#ff6b9d}
+.pj-type.t-green{color:#4ade80}
+.pj h3{color:var(--paper);font-size:16px;margin-bottom:16px}
+.pj-step{
+  display:flex;gap:10px;margin-bottom:10px;
+  align-items:flex-start;font-size:13px;
+}
+.pj-step .week{
+  font-size:10px;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--muted);
+  min-width:54px;padding-top:1px;
+}
+.pj-step .desc{color:rgba(245,243,238,.6);line-height:1.5}
+
+/* ── SLIDE 7: БЮДЖЕТ ── */
+#s7 .budget-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;margin-top:36px;align-items:start}
+@media(max-width:800px){#s7 .budget-layout{grid-template-columns:1fr}}
+.b-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:12px 0;border-bottom:1px solid var(--line);
+  font-size:14px;
+}
+.b-row .bn{color:#3a3d4a}
+.b-row .bv{
+  font-family:'Syne',sans-serif;font-size:15px;
+  font-weight:700;color:var(--ink);letter-spacing:-.01em;
+}
+.b-total{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:16px 0 0;
+}
+.b-total .bn{font-family:'Syne',sans-serif;font-size:16px;font-weight:700}
+.b-total .bv{
+  font-family:'Syne',sans-serif;font-size:28px;
+  font-weight:800;color:var(--blue);letter-spacing:-.03em;
+}
+.tip-row{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.tip-row:last-child{border-bottom:none}
+.tip-label{
+  font-family:'Syne',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;
+  color:var(--blue);min-width:28px;padding-top:1px;
+}
+.tip-text{font-size:13px;color:var(--muted);line-height:1.55}
+
+/* ── SLIDE 8: МАРКЕТИНГ ── */
+#s8{background:var(--paper2)}
+.ch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px}
+@media(max-width:800px){.ch-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.ch-grid{grid-template-columns:1fr}}
+.ch{
+  background:var(--paper2);padding:24px;
+  transition:background .2s;
+}
+.ch:hover{background:#fff}
+.ch-num{
+  font-family:'Syne',sans-serif;font-size:11px;
+  font-weight:700;letter-spacing:.1em;color:var(--muted);
+  margin-bottom:12px;
+}
+.ch h3{font-size:15px;margin-bottom:8px}
+.ch-desc{font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:10px}
+.ch-ex{
+  font-size:12px;color:var(--blue);
+  font-style:italic;line-height:1.5;
+  padding-top:10px;border-top:1px solid var(--line);
+}
+
+/* ── SLIDE 9: РИСКИ ── */
+.risk-level{
+  display:inline-block;
+  padding:3px 10px;border-radius:2px;
+  font-size:11px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;
+}
+.rl-hi{background:#fde8e8;color:#9c2a2a}
+.rl-mid{background:#fef3c7;color:#92400e}
+.rl-lo{background:#d1fae5;color:#065f46}
+
+/* ── SLIDE 10: СРАВНЕНИЕ ── */
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px}
+@media(max-width:700px){.cmp-grid{grid-template-columns:1fr}}
+.cmp-col{background:#fff}
+.cmp-head{
+  padding:14px 24px;font-family:'Syne',sans-serif;
+  font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  border-bottom:1px solid var(--line);
+}
+.cmp-col.bad .cmp-head{background:#fff5f5;color:#9c2a2a}
+.cmp-col.good .cmp-head{background:#f0fdf4;color:#065f46}
+.cmp-item{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:14px 24px;border-bottom:1px solid var(--line);
+  font-size:14px;line-height:1.5;
+}
+.cmp-item:last-child{border-bottom:none}
+.cmp-col.bad .cmp-item{color:#7a2e2e}
+.cmp-col.good .cmp-item{color:#166534}
+.cmp-ic{font-size:15px;flex-shrink:0;margin-top:1px}
+
+/* ── SLIDE 11: ЧЕКЛИСТ ── */
+#s11{background:var(--ink);color:var(--paper)}
+#s11 h2{color:var(--paper)}
+#s11 .kicker{color:rgba(245,243,238,.35)}
+#s11 .body-lg{color:rgba(245,243,238,.6)}
+.cl-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(245,243,238,.08);margin-top:32px;border:1px solid rgba(245,243,238,.08)}
+@media(max-width:700px){.cl-grid{grid-template-columns:1fr}}
+.cl-item{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:18px 22px;background:rgba(245,243,238,.03);
+  cursor:pointer;transition:background .2s;
+  font-size:14px;color:rgba(245,243,238,.55);line-height:1.5;
+  user-select:none;
+}
+.cl-item:hover{background:rgba(245,243,238,.06)}
+.cl-item.done{background:rgba(0,200,180,.06);color:rgba(245,243,238,.85)}
+.cl-box{
+  width:20px;height:20px;flex-shrink:0;
+  border:1.5px solid rgba(245,243,238,.2);
+  border-radius:2px;display:flex;
+  align-items:center;justify-content:center;
+  margin-top:1px;transition:all .2s;
+}
+.cl-item.done .cl-box{background:var(--cyan);border-color:var(--cyan)}
+.cl-check{display:none;width:10px;height:10px}
+.cl-item.done .cl-check{display:block;stroke:#0b0c10;fill:none;stroke-width:2.5}
+.cl-score{
+  margin-top:20px;
+  font-family:'Syne',sans-serif;font-size:13px;
+  font-weight:700;letter-spacing:.06em;
+  color:rgba(245,243,238,.3);text-transform:uppercase;
+}
+.cl-score span{color:var(--cyan)}
+
+/* ── SLIDE 12: ФИНАЛ ── */
+#s12{background:var(--blue);color:#fff;border-bottom:none}
+#s12 h2{color:#fff}
+#s12 .kicker{color:rgba(255,255,255,.5)}
+#s12 .body-lg{color:rgba(255,255,255,.75);max-width:520px}
+.fin-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.15);margin-top:40px}
+@media(max-width:800px){.fin-grid{grid-template-columns:1fr 1fr}}
+.fin-cell{background:var(--blue);padding:24px 20px;text-align:center}
+.fin-cell:hover{background:rgba(255,255,255,.08)}
+.fin-n{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;color:#fff;letter-spacing:-.03em;line-height:1}
+.fin-l{font-size:12px;color:rgba(255,255,255,.55);margin-top:6px;line-height:1.4}
+.score-row{
+  margin-top:36px;padding-top:36px;
+  border-top:1px solid rgba(255,255,255,.2);
+  display:flex;align-items:baseline;gap:16px;
+}
+.sc-main{font-family:'Syne',sans-serif;font-size:clamp(48px,7vw,80px);font-weight:800;color:#fff;letter-spacing:-.04em;line-height:1}
+.sc-sub{font-size:16px;color:rgba(255,255,255,.6);max-width:340px;line-height:1.5}
+
+/* ── FADE ANIM ── */
+.fi{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.fi.v{opacity:1;transform:translateY(0)}
+
+/* scrollbar */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(11,12,16,.15);border-radius:2px}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav class="sidenav" id="sidenav"></nav>
+
+<!-- ═══════════════════════════════ SLIDE 1: HERO ═══════════════════════════════ -->
+<section class="slide" id="s1">
+  <div class="bignum" style="color:rgba(245,243,238,.04)">01</div>
+  <div class="kicker fi">Контрольная точка — 1 курс</div>
+  <h1 class="fi">Бизнес-<br>план</h1>
+  <div class="hero-grid fi">
+    <div>
+      <p class="body-lg">Как превратить идею в конкретный работающий план — с шагами, деньгами, клиентами и подстраховкой на случай провала.</p>
+      <div class="hero-tags">
+        <span class="tag filled">Резюме проекта</span>
+        <span class="tag">План-график</span>
+        <span class="tag blue">Бюджет</span>
+        <span class="tag">Маркетинг</span>
+        <span class="tag">Риски</span>
+      </div>
+    </div>
+    <div class="hero-aside">
+      <div class="hero-stat-row">
+        <div class="hs-item">
+          <div class="num">5</div>
+          <div class="nl">разделов в плане</div>
+        </div>
+        <div class="hs-item">
+          <div class="num">25</div>
+          <div class="nl">максимум баллов</div>
+        </div>
+        <div class="hs-item" style="border-bottom:none;padding-bottom:0">
+          <div class="num" style="font-size:32px;color:var(--cyan)">Твой проект</div>
+          <div class="nl">— уже у тебя есть. Осталось оформить.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint-dark">
+    <div class="sh-line"></div>
+    <span>листай вниз</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SLIDE 2: ЗАЧЕМ ═══════════════════════════════ -->
+<section class="slide" id="s2">
+  <div class="bignum">02</div>
+  <div class="kicker fi">Зачем это нужно</div>
+  <h2 class="fi">У тебя есть идея.<br>Теперь — план.</h2>
+  <div class="big-quote fi">
+    Хорошая идея без плана — это знать, куда ехать, но не знать дороги. Бизнес-план — твой навигатор.
+  </div>
+  <div class="two-col fi" style="margin-top:8px">
+    <div class="card">
+      <div class="tag" style="margin-bottom:16px">Без плана</div>
+      <p style="font-size:15px;color:#9c2a2a;font-style:italic;margin-bottom:12px">"Открою мойку, буду зарабатывать деньги"</p>
+      <p class="body-sm">С чего начать? Сколько денег нужно? Где брать клиентов? Что делать, если не пойдёт? Непонятно.</p>
+    </div>
+    <div class="contrast-box">
+      <div class="tag cyan" style="margin-bottom:16px">С планом</div>
+      <p style="font-size:15px;color:var(--cyan);font-style:italic;margin-bottom:12px">"Неделя 1 — найти помещение. Неделя 2 — оборудование. Бюджет: 85 000₽."</p>
+      <p class="body-sm" style="color:rgba(245,243,238,.5)">Конкретные шаги, сроки, деньги, первые клиенты — всё расписано заранее.</p>
+    </div>
+  </div>
+  <div class="rule fi"></div>
+  <p class="fi" style="font-size:15px;color:var(--muted)">Цель: создать документ, по которому <strong style="color:var(--ink)">любой человек</strong> может запустить твой бизнес.</p>
+</section>
+
+<!-- ═══════════════════════════════ SLIDE 3: 5 БЛОКОВ ═══════════════════════════════ -->
+<section class="slide" id="s3">
+  <div class="bignum">03</div>
+  <div class="kicker fi">Структура плана</div>
+  <h2 class="fi">5 блоков.<br>Один документ.</h2>
+  <div class="block-row fi">
+    <div class="bk">
+      <div class="bk-num">01</div>
+      <div class="bk-icon">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="14" y2="13"/></svg>
+      </div>
+      <h3>Резюме</h3>
+      <p>Суть проекта за 2 минуты</p>
+    </div>
+    <div class="bk">
+      <div class="bk-num">02</div>
+      <div class="bk-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <h3>План-график</h3>
+      <p>Что, когда и кто делает</p>
+    </div>
+    <div class="bk">
+      <div class="bk-num">03</div>
+      <div class="bk-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      </div>
+      <h3>Бюджет</h3>
+      <p>Сколько нужно и на что</p>
+    </div>
+    <div class="bk">
+      <div class="bk-num">04</div>
+      <div class="bk-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <h3>Маркетинг</h3>
+      <p>Как найти первых клиентов</p>
+    </div>
+    <div class="bk">
+      <div class="bk-num">05</div>
+      <div class="bk-icon">
+        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <h3>Риски</h3>
+      <p>Что может пойти не так</p>
+    </div>
+  </div>
+  <div class="rule fi"></div>
+  <p class="fi body-sm">Все блоки связаны между собой — бюджет зависит от графика, маркетинг от аудитории, риски от всего.</p>
+</section>
+
+<!-- ═══════════════════════════════ SLIDE 4: РЕЗЮМЕ ═══════════════════════════════ -->
+<section class="slide" id="s4">
+  <div class="bignum">04</div>
+  <div class="kicker fi">Блок 01 — Резюме проекта</div>
+  <h2 class="fi">Суть проекта<br>за одну страницу</h2>
+  <p class="body-lg fi" style="margin-top:12px">Читатель должен понять всё о твоём бизнесе за 2 минуты. Шесть полей, ни одного лишнего.</p>
+  <div class="field-grid fi">
+    <div class="fg-cell">
+      <div class="fg-label">Название и идея</div>
+      <div class="fg-val">Что это за бизнес — одним предложением <br><span class="fg-ex">Например: автомойка самообслуживания «АкваПрокачка»</span></div>
+    </div>
+    <div class="fg-cell">
+      <div class="fg-label">Целевая аудитория</div>
+      <div class="fg-val">Кто твой клиент — возраст, боли, привычки <br><span class="fg-ex">Владельцы авто 25–40 лет, ценят скорость и самостоятельность</span></div>
+    </div>
+    <div class="fg-cell">
+      <div class="fg-label">Продукт / услуга</div>
+      <div class="fg-val">Что именно продаёшь и в чём ценность для клиента</div>
+    </div>
+    <div class="fg-cell">
+      <div class="fg-label">Уникальность (УТП)</div>
+      <div class="fg-val">Чем лучше конкурентов <br><span class="fg-ex">Работаем 24/7, без очередей, оплата с телефона</span></div>
+    </div>
+    <div class="fg-cell">
+      <div class="fg-label">Цель на старте</div>
+      <div class="fg-val">Конкретный результат через 3 месяца <br><span class="fg-ex">50 клиентов/мес., выручка 80 000₽</span></div>
+    </div>
+    <div class="fg-cell">
+      <div class="fg-label">Модель дохода</div>
+      <div class="fg-val">Откуда деньги: разовая оплата, подписка, процент от продаж?</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SLIDE 5: ПЛАН-ГРАФИК ═══════════════════════════════ -->
+<section class="slide" id="s5">
+  <div class="bignum">05</div>
+  <div class="kicker fi">Блок 02 — план-график</div>
+  <h2 class="fi">Большое — <br>на маленькое</h2>
+  <p class="body-lg fi" style="margin-top:12px">Главный принцип — <strong>декомпозиция</strong>: дробить большие задачи на конкретные действия.</p>
+  <div class="decomp fi">
+    <div class="d-bad">"Сделать сайт"</div>
+    <div class="d-arrow">&#8594;</div>
+    <div class="d-good">"Купить домен (1 день) → установить Tilda (2 дня) → написать текст главной (2 дня) → добавить форму заявки (1 день)"</div>
+  </div>
+  <div class="t-wrap fi">
+    <table>
+      <thead>
+        <tr>
+          <th>Задача</th>
+          <th>Срок</th>
+          <th>Ответственный</th>
+          <th>Ресурсы</th>
+          <th>Результат</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Зарегистрировать самозанятость или ИП</td>
+          <td><span class="wchip">Нед. 1</span></td>
+          <td>Я</td>
+          <td>Приложение «Мой налог», бесплатно</td>
+          <td>Официальный статус</td>
+        </tr>
+        <tr>
+          <td>Найти и арендовать помещение 20 м²</td>
+          <td><span class="wchip">Нед. 1–2</span></td>
+          <td>Я + родители</td>
+          <td>Авито, ~15 000₽/мес.</td>
+          <td>Подписан договор</td>
+        </tr>
+        <tr>
+          <td>Создать страницу ВКонтакте, оформить</td>
+          <td><span class="wchip">Нед. 2</span></td>
+          <td>Я</td>
+          <td>3 часа + фото на телефон</td>
+          <td>Готовая страница</td>
+        </tr>
+        <tr>
+          <td>Закупить оборудование и расходники</td>
+          <td><span class="wchip">Нед. 3</span></td>
+          <td>Я + поставщик</td>
+          <td>45 000₽ по смете</td>
+          <td>Готово к работе</td>
+        </tr>
+        <tr>
+          <td>Тестовый запуск — 5 первых клиентов</td>
+          <td><span class="wchip">Нед. 4</span></td>
+          <td>Я</td>
+          <td>Друзья, соседи</td>
+          <td>Первая обратная связь</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SLIDE 6: ПРИМЕРЫ ═══════════════════════════════ -->
+<section class="slide" id="s6">
+  <div class="bignum" style="color:rgba(245,243,238,.03)">06</div>
+  <div class="kicker fi">Примеры — дорожные карты</div>
+  <h2 class="fi">Разные бизнесы —<br>одна логика</h2>
+  <div class="proj-grid fi">
+    <div class="pj">
+      <div class="pj-type t-blue">Автомойка</div>
+      <h3>Самообслуживание</h3>
+      <div class="pj-step"><div class="week">Нед. 1–2</div><div class="desc">Найти помещение, подписать договор аренды</div></div>
+      <div class="pj-step"><div class="week">Нед. 3</div><div class="desc">Закупить и установить оборудование</div></div>
+      <div class="pj-step"><div class="week">Нед. 4</div><div class="desc">Баннеры у дороги + запуск ВКонтакте</div></div>
+      <div class="pj-step"><div class="week">Мес. 2</div><div class="desc">Карты лояльности, реферальная программа</div></div>
+    </div>
+    <div class="pj">
+      <div class="pj-type t-pink">Одежда / мерч</div>
+      <h3>Собственный бренд</h3>
+      <div class="pj-step"><div class="week">Нед. 1</div><div class="desc">Разработать 3 принта, найти типографию</div></div>
+      <div class="pj-step"><div class="week">Нед. 2</div><div class="desc">Создать Instagram / ВКонтакте + фотосессия</div></div>
+      <div class="pj-step"><div class="week">Нед. 3</div><div class="desc">Принять предзаказы, запустить тираж</div></div>
+      <div class="pj-step"><div class="week">Мес. 2</div><div class="desc">Выйти на Wildberries или Ozon</div></div>
+    </div>
+    <div class="pj">
+      <div class="pj-type t-amber">Еда / доставка</div>
+      <h3>Домашняя выпечка</h3>
+      <div class="pj-step"><div class="week">Нед. 1</div><div class="desc">Разработать меню, оформить санкнижку</div></div>
+      <div class="pj-step"><div class="week">Нед. 2</div><div class="desc">Telegram-канал + прайс + первые посты</div></div>
+      <div class="pj-step"><div class="week">Нед. 3</div><div class="desc">Первые заказы через знакомых, сарафан</div></div>
+      <div class="pj-step"><div class="week">Мес. 2</div><div class="desc">Подключить Яндекс Еду или Delivery Club</div></div>
+    </div>
+    <div class="pj">
+      <div class="pj-type t-cyan">Онлайн-обучение</div>
+      <h3>Курс или репетиторство</h3>
+      <div class="pj-step"><div class="week">Нед. 1</div><div class="desc">Записать пробный урок, создать группу ВКонтакте</div></div>
+      <div class="pj-step"><div class="week">Нед. 2</div><div class="desc">Бесплатный вебинар → собрать базу</div></div>
+      <div class="pj-step"><div class="week">Нед. 3</div><div class="desc">Продать первый поток (10 учеников)</div></div>
+      <div class="pj-step"><div class="week">Мес. 2</div><div class="desc">Разместить на GetCourse или Stepik</div></div>
+    </div>
+    <div class="pj">
+      <div class="pj-type t-green">Услуги красоты</div>
+      <h3>Маникюр / брови / уход</h3>
+      <div class="pj-step"><div class="week">Нед. 1</div><div class="desc">Курс обучения, закупить материалы</div></div>
+      <div class="pj-step"><div class="week">Нед. 2</div><div class="desc">Портфолио на 5 моделях — бесплатно</div></div>
+      <div class="pj-step"><div class="week">Нед. 3</div><div class="desc">Instagram + Яндекс Карты + профиль 2ГИС</div></div>
+      <div class="pj-step"><div class="week">Мес. 2</div><div class="desc">Выйти на Профи.ру или YouDo</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SLIDE 7: БЮДЖЕТ ═══════════════════════════════ -->
+<section class="slide" id="s7">
+  <div class="bignum">07</div>
+  <div class="kicker fi">Блок 03 — бюджет запуска</div>
+  <h2 class="fi">Деньги без<br>иллюзий</h2>
+  <div class="budget-layout fi">
+    <div>
+      <p class="body-sm" style="margin-bottom:16px">Пример — <strong style="color:var(--ink)">бренд одежды</strong>, первый месяц</p>
+      <div class="b-row"><span class="bn">Партия 30 шт. футболок</span><span class="bv">18 000₽</span></div>
+      <div class="b-row"><span class="bn">Принты и нанесение</span><span class="bv">6 000₽</span></div>
+      <div class="b-row"><span class="bn">Фотосессия (студия)</span><span class="bv">3 500₽</span></div>
+      <div class="b-row"><span class="bn">Таргет ВКонтакте</span><span class="bv">5 000₽</span></div>
+      <div class="b-row"><span class="bn">Упаковка, наклейки</span><span class="bv">1 500₽</span></div>
+      <div class="b-row"><span class="bn">Регистрация самозанятого</span><span class="bv">0₽</span></div>
+      <div class="b-row"><span class="bn">Резерв (непредвиденное)</span><span class="bv">5 000₽</span></div>
+      <div class="b-total">
+        <span class="bn">Итого на старт</span>
+        <span class="bv">39 000₽</span>
+      </div>
+    </div>
+    <div>
+      <div class="tip-row">
+        <div class="tip-label">01</div>
+        <div class="tip-text">Записывай каждую статью — даже скотч за 50₽ влияет на точность расчёта</div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-label">02</div>
+        <div class="tip-text">Закладывай 10–15% резерва. Что-то всегда пойдёт не по плану</div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-label">03</div>
+        <div class="tip-text">Рассчитай точку безубыточности: сколько нужно продать, чтобы отбить вложения</div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-label">04</div>
+        <div class="tip-text">«Нужно 1 000 000₽» без разбивки — красный флаг. Любой инвестор закроет страницу</div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-label">05</div>
+        <div class="tip-text">Canva, ВКонтакте, Telegram — мощные каналы без затрат. Начни с бесплатного</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SLIDE 8: МАРКЕТИНГ ═══════════════════════════════ -->
+<section class="slide" id="s8">
+  <div class="bignum">08</div>
+  <div class="kicker fi">Блок 04 — маркетинг на старте</div>
+  <h2 class="fi">Первые клиенты —<br>конкретный план</h2>
+  <div class="ch-grid fi">
+    <div class="ch">
+      <div class="ch-num">01</div>
+      <h3>Соцсети</h3>
+      <p class="ch-desc">ВКонтакте, Telegram, Instagram. Регулярные посты, reels с процессом, истории.</p>
+      <p class="ch-ex">Reels с процессом создания мерча набирают органику без бюджета</p>
+    </div>
+    <div class="ch">
+      <div class="ch-num">02</div>
+      <h3>Сарафанное радио</h3>
+      <p class="ch-desc">Первые 10 клиентов — всегда друзья и знакомые. Попроси рассказать другим.</p>
+      <p class="ch-ex">Скидка 20% тому, кто приведёт друга</p>
+    </div>
+    <div class="ch">
+      <div class="ch-num">03</div>
+      <h3>Карты и геосервисы</h3>
+      <p class="ch-desc">Яндекс Карты, 2ГИС, Google Maps — зарегистрируй точку бесплатно.</p>
+      <p class="ch-ex">Люди ищут «маникюр рядом» — ты в выдаче без рубля</p>
+    </div>
+    <div class="ch">
+      <div class="ch-num">04</div>
+      <h3>Партнёрства</h3>
+      <p class="ch-desc">Договорись с бизнесами с той же аудиторией. Взаимные рекомендации.</p>
+      <p class="ch-ex">Мойка + шиномонтаж рядом — обменялись флаерами</p>
+    </div>
+    <div class="ch">
+      <div class="ch-num">05</div>
+      <h3>Таргет ВКонтакте</h3>
+      <p class="ch-desc">От 500₽. Выбери аудиторию по возрасту, городу, интересам.</p>
+      <p class="ch-ex">«Доставка выпечки в [город]» → 100+ просмотров за день</p>
+    </div>
+    <div class="ch">
+      <div class="ch-num">06</div>
+      <h3>Бесплатный тест</h3>
+      <p class="ch-desc">Дай первым клиентам попробовать бесплатно — получишь отзывы и базу.</p>
+      <p class="ch-ex">Первый урок бесплатно → конверсия в платных 30–50%</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SLIDE 9: РИСКИ ═══════════════════════════════ -->
+<section class="slide" id="s9">
+  <div class="bignum">09</div>
+  <div class="kicker fi">Блок 05 — анализ рисков</div>
+  <h2 class="fi">Хороший план<br>предвидит провал</h2>
+  <p class="body-lg fi" style="margin-top:12px">Предприниматель не избегает рисков — он их фиксирует и готовит ответ заранее.</p>
+  <div class="t-wrap fi">
+    <table>
+      <thead>
+        <tr>
+          <th>Риск</th>
+          <th>Вероятность</th>
+          <th>Как минимизировать</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Не хватает стартового бюджета</td>
+          <td><span class="risk-level rl-hi">Высокая</span></td>
+          <td>Начать с MVP. Искать бесплатные инструменты. Предзаказы или краудфандинг.</td>
+        </tr>
+        <tr>
+          <td>Нет клиентов в первый месяц</td>
+          <td><span class="risk-level rl-hi">Высокая</span></td>
+          <td>Заранее собрать базу контактов. Акция для первых 10 покупателей. Попросить знакомых написать отзывы.</td>
+        </tr>
+        <tr>
+          <td>Появился сильный конкурент</td>
+          <td><span class="risk-level rl-mid">Средняя</span></td>
+          <td>Усилить УТП, выстроить личный бренд и лояльность аудитории.</td>
+        </tr>
+        <tr>
+          <td>Технические сбои оборудования</td>
+          <td><span class="risk-level rl-mid">Средняя</span></td>
+          <td>Запасной канал связи с клиентами. Регулярная проверка перед сменой.</td>
+        </tr>
+        <tr>
+          <td>Спрос оказался ниже прогноза</td>
+          <td><span class="risk-level rl-lo">Низкая</span></td>
+          <td>Провести интервью с ЦА до запуска. Быстро адаптировать позиционирование.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SLIDE 10: ХОРОШО VS ПЛОХО ═══════════════════════════════ -->
+<section class="slide" id="s10">
+  <div class="bignum">10</div>
+  <div class="kicker fi">Критерии оценки</div>
+  <h2 class="fi">Что отличает<br>20 баллов от 10</h2>
+  <div class="cmp-grid fi">
+    <div class="cmp-col bad">
+      <div class="cmp-head">Слабая работа — 10–14 баллов</div>
+      <div class="cmp-item"><span class="cmp-ic">×</span>«Подготовиться к запуску» — непонятно, что конкретно делать</div>
+      <div class="cmp-item"><span class="cmp-ic">×</span>«Буду рекламировать в соцсетях» — нет ни канала, ни бюджета, ни аудитории</div>
+      <div class="cmp-item"><span class="cmp-ic">×</span>«Нужно 500 000₽» без разбивки по статьям</div>
+      <div class="cmp-item"><span class="cmp-ic">×</span>Риски написаны формально или не указаны совсем</div>
+      <div class="cmp-item"><span class="cmp-ic">×</span>Разделы не связаны между собой, план — набор мыслей</div>
+    </div>
+    <div class="cmp-col good">
+      <div class="cmp-head">Отличная работа — 20–25 баллов</div>
+      <div class="cmp-item"><span class="cmp-ic">✓</span>«Зарегистрировать домен → наполнить 3 страницы текстом и фото» — конкретно</div>
+      <div class="cmp-item"><span class="cmp-ic">✓</span>«Таргет ВКонтакте, аудитория 20–30 лет, г. Казань, бюджет 3 000₽»</div>
+      <div class="cmp-item"><span class="cmp-ic">✓</span>Бюджет с разбивкой до каждой статьи, резерв 10%</div>
+      <div class="cmp-item"><span class="cmp-ic">✓</span>Для каждого риска — конкретный план действий</div>
+      <div class="cmp-item"><span class="cmp-ic">✓</span>Все блоки логически связаны — план работает как инструкция</div>
+    </div>
+  </div>
+  <div class="rule fi"></div>
+  <p class="fi" style="font-size:15px;color:var(--muted)">Тест: передай план незнакомому человеку. Если он сможет по нему запустить бизнес — это отличная работа.</p>
+</section>
+
+<!-- ═══════════════════════════════ SLIDE 11: ЧЕКЛИСТ ═══════════════════════════════ -->
+<section class="slide" id="s11">
+  <div class="bignum" style="color:rgba(245,243,238,.025)">11</div>
+  <div class="kicker fi">Самопроверка</div>
+  <h2 class="fi">Проверь себя<br>до сдачи</h2>
+  <p class="body-lg fi" style="margin-top:12px">Кликай на каждый пункт, когда он готов.</p>
+  <div class="cl-grid fi" id="clgrid">
+    <div class="cl-item" onclick="ck(this)">
+      <div class="cl-box"><svg class="cl-check" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+      Проект описан в одном абзаце — понятно любому
+    </div>
+    <div class="cl-item" onclick="ck(this)">
+      <div class="cl-box"><svg class="cl-check" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+      Целевая аудитория — с конкретными характеристиками
+    </div>
+    <div class="cl-item" onclick="ck(this)">
+      <div class="cl-box"><svg class="cl-check" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+      Все задачи — конкретные действия, не общие фразы
+    </div>
+    <div class="cl-item" onclick="ck(this)">
+      <div class="cl-box"><svg class="cl-check" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+      У каждой задачи есть срок и ответственный
+    </div>
+    <div class="cl-item" onclick="ck(this)">
+      <div class="cl-box"><svg class="cl-check" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+      Бюджет расписан по статьям, есть резерв
+    </div>
+    <div class="cl-item" onclick="ck(this)">
+      <div class="cl-box"><svg class="cl-check" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+      В маркетинговом плане минимум 3 канала
+    </div>
+    <div class="cl-item" onclick="ck(this)">
+      <div class="cl-box"><svg class="cl-check" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+      Описан способ привлечь первых 10 клиентов
+    </div>
+    <div class="cl-item" onclick="ck(this)">
+      <div class="cl-box"><svg class="cl-check" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+      Указано не менее 4 рисков с решениями
+    </div>
+    <div class="cl-item" onclick="ck(this)">
+      <div class="cl-box"><svg class="cl-check" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+      Все разделы логически связаны между собой
+    </div>
+    <div class="cl-item" onclick="ck(this)">
+      <div class="cl-box"><svg class="cl-check" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+      Незнакомый человек может запустить бизнес по этому плану
+    </div>
+  </div>
+  <div class="cl-score fi" id="clscore">Готово: <span>0 / 10</span></div>
+</section>
+
+<!-- ═══════════════════════════════ SLIDE 12: ФИНАЛ ═══════════════════════════════ -->
+<section class="slide" id="s12">
+  <div class="bignum" style="color:rgba(255,255,255,.06)">12</div>
+  <div class="kicker fi">Твоё задание</div>
+  <h2 class="fi">Создай свой<br>бизнес-план</h2>
+  <p class="body-lg fi" style="margin-top:12px;color:rgba(255,255,255,.7)">Бери свой проект. Все наработки уже есть. Осталось собрать их в единый документ.</p>
+  <div class="fin-grid fi">
+    <div class="fin-cell"><div class="fin-n">5</div><div class="fin-l">разделов в плане</div></div>
+    <div class="fin-cell"><div class="fin-n">10+</div><div class="fin-l">задач с дедлайнами</div></div>
+    <div class="fin-cell"><div class="fin-n">4+</div><div class="fin-l">рисков с решениями</div></div>
+    <div class="fin-cell"><div class="fin-n">3+</div><div class="fin-l">канала продвижения</div></div>
+    <div class="fin-cell"><div class="fin-n">25</div><div class="fin-l">баллов максимум</div></div>
+  </div>
+  <div class="score-row fi">
+    <div class="sc-main">20–25</div>
+    <div class="sc-sub">баллов получает тот, чей план можно передать исполнителю и он справится без вопросов</div>
+  </div>
+</section>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const nav = document.getElementById('sidenav');
+slides.forEach((_,i)=>{
+  const d = document.createElement('button');
+  d.className = 'sn-dot';
+  d.title = `Слайд ${i+1}`;
+  d.onclick = ()=> slides[i].scrollIntoView({behavior:'smooth'});
+  nav.appendChild(d);
+});
+
+const dots = document.querySelectorAll('.sn-dot');
+const bar = document.getElementById('progress');
+
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const i = [...slides].indexOf(e.target);
+      dots.forEach((d,j)=>d.classList.toggle('on',j===i));
+      e.target.querySelectorAll('.fi').forEach((el,k)=>{
+        setTimeout(()=>el.classList.add('v'), k*60);
+      });
+    }
+  });
+},{threshold:0.35});
+
+slides.forEach(s=>io.observe(s));
+
+window.addEventListener('scroll',()=>{
+  const t = document.documentElement.scrollTop;
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  bar.style.width = (t/h*100)+'%';
+});
+
+function ck(el){
+  el.classList.toggle('done');
+  const done = document.querySelectorAll('.cl-item.done').length;
+  const total = document.querySelectorAll('.cl-item').length;
+  document.querySelector('#clscore span').textContent = `${done} / ${total}`;
+}
+</script>
+</body>
+</html>
